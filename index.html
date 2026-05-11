@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mintlify – The Intelligent Knowledge Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Figtree', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Figtree', sans-serif; background: #060e1a; color: #fff; overflow-x: hidden; }
+
+    /* ── HERO BG ── */
+    .hero-section {
+      background:
+        radial-gradient(ellipse 90% 55% at 75% 65%, rgba(14,166,107,.26) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 40% at 88% 85%, rgba(22,199,124,.16) 0%, transparent 50%),
+        radial-gradient(ellipse 45% 35% at 12% 75%, rgba(6,14,26,.95) 0%, transparent 55%),
+        linear-gradient(155deg, #060e1a 0%, #091525 35%, #0b1e32 60%, #0d2540 100%);
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    /* Stars */
+    .stars-layer {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        radial-gradient(1.2px 1.2px at 4%  6%,  rgba(255,255,255,.88), transparent),
+        radial-gradient(1px   1px   at 9%  19%, rgba(255,255,255,.6),  transparent),
+        radial-gradient(1.5px 1.5px at 14% 3%,  rgba(255,255,255,.75), transparent),
+        radial-gradient(1px   1px   at 19% 13%, rgba(255,255,255,.5),  transparent),
+        radial-gradient(1px   1px   at 25% 27%, rgba(255,255,255,.65), transparent),
+        radial-gradient(2px   2px   at 31% 5%,  rgba(255,255,255,.9),  transparent),
+        radial-gradient(1px   1px   at 36% 17%, rgba(255,255,255,.55), transparent),
+        radial-gradient(1.5px 1.5px at 42% 8%,  rgba(255,255,255,.7),  transparent),
+        radial-gradient(1px   1px   at 47% 21%, rgba(255,255,255,.5),  transparent),
+        radial-gradient(1px   1px   at 53% 4%,  rgba(255,255,255,.8),  transparent),
+        radial-gradient(1.5px 1.5px at 58% 15%, rgba(255,255,255,.65), transparent),
+        radial-gradient(1px   1px   at 64% 2%,  rgba(255,255,255,.6),  transparent),
+        radial-gradient(2px   2px   at 69% 10%, rgba(255,255,255,.88), transparent),
+        radial-gradient(1px   1px   at 74% 23%, rgba(255,255,255,.55), transparent),
+        radial-gradient(1.5px 1.5px at 80% 7%,  rgba(255,255,255,.75), transparent),
+        radial-gradient(1px   1px   at 85% 18%, rgba(255,255,255,.5),  transparent),
+        radial-gradient(1px   1px   at 90% 8%,  rgba(255,255,255,.7),  transparent),
+        radial-gradient(2px   2px   at 95% 14%, rgba(255,255,255,.9),  transparent),
+        radial-gradient(1px   1px   at 97% 3%,  rgba(255,255,255,.6),  transparent),
+        radial-gradient(1px   1px   at 7%  34%, rgba(255,255,255,.45), transparent),
+        radial-gradient(1px   1px   at 13% 42%, rgba(255,255,255,.55), transparent),
+        radial-gradient(1px   1px   at 22% 48%, rgba(255,255,255,.4),  transparent),
+        radial-gradient(1.5px 1.5px at 28% 37%, rgba(255,255,255,.5),  transparent),
+        radial-gradient(1px   1px   at 34% 54%, rgba(255,255,255,.35), transparent),
+        radial-gradient(1px   1px   at 46% 51%, rgba(255,255,255,.4),  transparent),
+        radial-gradient(1.5px 1.5px at 55% 38%, rgba(255,255,255,.5),  transparent),
+        radial-gradient(1px   1px   at 63% 57%, rgba(255,255,255,.38), transparent),
+        radial-gradient(1px   1px   at 72% 32%, rgba(255,255,255,.55), transparent),
+        radial-gradient(2px   2px   at 79% 45%, rgba(255,255,255,.6),  transparent),
+        radial-gradient(1px   1px   at 88% 36%, rgba(255,255,255,.42), transparent),
+        radial-gradient(1px   1px   at 93% 50%, rgba(255,255,255,.35), transparent),
+        radial-gradient(2.5px 2.5px at 38% 2%,  rgba(120,245,255,.65), transparent),
+        radial-gradient(2px   2px   at 67% 4%,  rgba(120,245,255,.55), transparent),
+        radial-gradient(2.5px 2.5px at 82% 2%,  rgba(120,245,255,.7),  transparent),
+        radial-gradient(2px   2px   at 10% 9%,  rgba(120,245,255,.45), transparent),
+        radial-gradient(2px   2px   at 51% 12%, rgba(120,245,255,.5),  transparent);
+    }
+
+    /* Aurora */
+    .aurora-1 {
+      position: absolute; bottom: 10%; left: 36%; width: 60%; height: 65%;
+      background: radial-gradient(ellipse 100% 65% at 45% 92%, rgba(14,166,107,.42) 0%, rgba(14,166,107,.18) 42%, transparent 68%);
+      filter: blur(30px);
+      animation: af1 7s ease-in-out infinite alternate;
+      transform-origin: center bottom;
+      pointer-events: none; z-index: 0;
+    }
+    .aurora-2 {
+      position: absolute; bottom: 4%; right: 4%; width: 42%; height: 58%;
+      background: radial-gradient(ellipse 90% 55% at 60% 88%, rgba(22,207,135,.22) 0%, transparent 65%);
+      filter: blur(44px);
+      animation: af2 9s ease-in-out infinite alternate;
+      pointer-events: none; z-index: 0;
+    }
+    .aurora-3 {
+      position: absolute; bottom: 18%; left: 48%; width: 32%; height: 42%;
+      background: radial-gradient(ellipse 80% 50% at 50% 80%, rgba(14,166,107,.14) 0%, transparent 70%);
+      filter: blur(52px);
+      animation: af1 11s ease-in-out infinite alternate-reverse;
+      pointer-events: none; z-index: 0;
+    }
+    @keyframes af1 {
+      0%   { opacity:.6;  transform: scaleX(1)    scaleY(1)    translateY(0); }
+      100% { opacity:1;   transform: scaleX(1.08) scaleY(1.12) translateY(-14px); }
+    }
+    @keyframes af2 {
+      0%   { opacity:.38; transform: scaleX(1)    scaleY(1); }
+      100% { opacity:.72; transform: scaleX(1.15) scaleY(1.08); }
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(6,14,26,.55);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      transition: background .3s;
+    }
+    .nav-inner {
+      max-width: 1280px; width: 100%; margin: 0 auto;
+      padding: 0 32px; height: 62px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 17px; font-weight: 700; color: #fff;
+      text-decoration: none; white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; flex: 1; justify-content: center; }
+    .nav-link {
+      display: flex; align-items: center; gap: 3px;
+      color: #c2dcee; font-size: 15px; font-weight: 500;
+      cursor: pointer; transition: color .15s; text-decoration: none; white-space: nowrap;
+    }
+    .nav-link:hover { color: #fff; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .btn-ghost {
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+      color: #e0effa; font-size: 14px; font-weight: 600; font-family: 'Figtree',sans-serif;
+      border-radius: 999px; padding: 8px 20px; cursor: pointer;
+      transition: background .2s; white-space: nowrap;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.14); }
+    .btn-solid {
+      background: #fff; color: #0a1628;
+      font-size: 14px; font-weight: 700; font-family: 'Figtree',sans-serif;
+      border-radius: 999px; padding: 8px 20px; border: none; cursor: pointer;
+      transition: background .15s, transform .1s; white-space: nowrap;
+    }
+    .btn-solid:hover { background: #e4f2ff; }
+    .btn-solid:active { transform: scale(.97); }
+
+    /* Dropdown */
+    .has-dropdown { position: relative; }
+    .dropdown-panel {
+      position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+      background: #0f1d2f; border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 8px; min-width: 210px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.55);
+      display: none; flex-direction: column; gap: 2px; z-index: 200;
+    }
+    .has-dropdown:hover .dropdown-panel { display: flex; }
+    .dp-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 8px;
+      color: #c2dcee; font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: background .15s; text-decoration: none;
+    }
+    .dp-item:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .dp-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(14,166,107,.15); border: 1px solid rgba(14,166,107,.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* ── ANNOUNCE ── */
+    .announce-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13);
+      backdrop-filter: blur(8px); border-radius: 999px;
+      padding: 5px 14px 5px 5px; color: #d8ecf8; font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: background .2s; margin-bottom: 36px;
+    }
+    .announce-pill:hover { background: rgba(255,255,255,.11); }
+    .badge-new {
+      background: #0ea66b; color: #fff; font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; letter-spacing: .06em; flex-shrink: 0;
+    }
+    .announce-arrow {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(255,255,255,.11);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* ── EMAIL FORM ── */
+    .email-form {
+      display: flex; align-items: center;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(12px); border-radius: 999px;
+      padding: 5px 5px 5px 20px; width: 100%; max-width: 430px; gap: 8px;
+      transition: border-color .25s;
+    }
+    .email-form input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: #c8dff0; font-size: 15px; font-family: 'Figtree',sans-serif; min-width: 0;
+    }
+    .email-form input::placeholder { color: #6a98b6; }
+    .btn-start {
+      background: #fff; color: #0a1628;
+      font-size: 15px; font-weight: 700; font-family: 'Figtree',sans-serif;
+      border-radius: 999px; padding: 10px 26px; border: none; cursor: pointer; flex-shrink: 0;
+      transition: background .15s, transform .1s;
+    }
+    .btn-start:hover { background: #e4f2ff; }
+    .btn-start:active { transform: scale(.97); }
+
+    /* ── PREVIEW CARD ── */
+    .preview-card {
+      background: #121b2a; border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px 16px 0 0; overflow: hidden;
+      box-shadow: 0 -14px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04);
+    }
+    .preview-titlebar {
+      background: #192437; border-bottom: 1px solid rgba(255,255,255,.07);
+      padding: 10px 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .wdot { width: 11px; height: 11px; border-radius: 50%; }
+    .ptab {
+      font-size: 13px; font-weight: 500; padding-bottom: 7px;
+      color: #7596b2; cursor: pointer; border-bottom: 2px solid transparent;
+      transition: color .15s; white-space: nowrap;
+    }
+    .ptab.active { color: #0ea66b; border-bottom-color: #0ea66b; }
+    .ptab:hover:not(.active) { color: #c2dcee; }
+    .preview-search {
+      display: flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 7px; padding: 5px 12px; color: #7596b2; font-size: 12px; cursor: pointer;
+    }
+    .ask-ai {
+      display: flex; align-items: center; gap: 6px;
+      color: #7596b2; font-size: 12px; font-weight: 500; cursor: pointer; transition: color .15s;
+    }
+    .ask-ai:hover { color: #fff; }
+    .preview-body { display: flex; }
+    .preview-sidebar {
+      background: #101925; border-right: 1px solid rgba(255,255,255,.06);
+      width: 190px; flex-shrink: 0; padding: 14px 0; display: flex; flex-direction: column; gap: 2px;
+    }
+    .s-item {
+      display: flex; align-items: center; gap: 9px;
+      padding: 7px 16px; color: #587590; font-size: 13px; cursor: pointer; transition: color .15s;
+    }
+    .s-item:hover { color: #c2dcee; }
+    .s-item.active {
+      background: rgba(14,166,107,.18); color: #fff;
+      border-radius: 7px; margin: 0 8px; padding: 7px 10px;
+    }
+    .preview-main { flex: 1; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; }
+    .preview-onpage {
+      width: 195px; flex-shrink: 0;
+      padding: 16px 14px; border-left: 1px solid rgba(255,255,255,.06);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(14,166,107,.12); border: 1px solid rgba(14,166,107,.25);
+      color: #0ea66b; font-size: 13px; font-weight: 600;
+      border-radius: 999px; padding: 4px 14px; margin-bottom: 18px;
+    }
+
+    /* ── FEATURE CARDS ── */
+    .feature-card {
+      background: #0c1828; border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px; padding: 28px; transition: border-color .25s, transform .25s;
+    }
+    .feature-card:hover { border-color: rgba(14,166,107,.3); transform: translateY(-3px); }
+    .feat-icon {
+      width: 44px; height: 44px; border-radius: 11px;
+      background: rgba(14,166,107,.14); border: 1px solid rgba(14,166,107,.24);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testi-card {
+      background: #0c1828; border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px; padding: 28px; transition: border-color .25s;
+    }
+    .testi-card:hover { border-color: rgba(255,255,255,.13); }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; flex-shrink: 0;
+    }
+
+    /* ── PRICING ── */
+    .price-card {
+      background: #0c1828; border: 1px solid rgba(255,255,255,.08);
+      border-radius: 20px; padding: 32px;
+      display: flex; flex-direction: column; transition: border-color .25s, transform .25s;
+    }
+    .price-card:hover:not(.featured) { border-color: rgba(255,255,255,.15); transform: translateY(-3px); }
+    .price-card.featured {
+      background: linear-gradient(140deg,#0b2035 0%,#0c1e31 100%);
+      border-color: rgba(14,166,107,.7); position: relative; overflow: hidden;
+    }
+    .price-card.featured::before {
+      content: 'Most Popular';
+      position: absolute; top: 18px; right: 18px;
+      background: #0ea66b; color: #fff;
+      font-size: 11px; font-weight: 700; font-family: 'Figtree',sans-serif;
+      padding: 3px 11px; border-radius: 999px; letter-spacing: .05em;
+    }
+    .check-row { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #a0c2d8; }
+    .check-dot {
+      width: 19px; height: 19px; border-radius: 50%;
+      background: rgba(14,166,107,.18);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg,#091e30 0%,#091525 50%,#081320 100%);
+      border-top: 1px solid rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 100px 32px; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 60% at 50% 60%, rgba(14,166,107,.17) 0%, transparent 65%);
+    }
+
+    /* ── FOOTER ── */
+    .footer { background: #060e1a; border-top: 1px solid rgba(255,255,255,.07); padding: 60px 32px 40px; }
+    .foot-link { color: #4d6d88; font-size: 14px; text-decoration: none; transition: color .15s; display: block; }
+    .foot-link:hover { color: #c2dcee; }
+    .foot-head { font-size: 12px; font-weight: 700; color: #8aadc4; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+    .fu  { animation: fadeUp .7s ease both; }
+    .d1  { animation-delay: .08s; }
+    .d2  { animation-delay: .2s; }
+    .d3  { animation-delay: .34s; }
+    .d4  { animation-delay: .48s; }
+    .d5  { animation-delay: .62s; }
+
+    /* ── MOBILE ── */
+    .hamburger-btn {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 6px;
+    }
+    .hamburger-btn span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: all .25s; }
+    .hamburger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger-btn.open span:nth-child(2) { opacity: 0; }
+    .hamburger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; flex-direction: column;
+      background: #0a1628; border-top: 1px solid rgba(255,255,255,.07);
+      padding: 16px 24px 24px; gap: 2px;
+    }
+    .mobile-menu.open { display: flex; }
+    .m-link {
+      color: #c2dcee; font-size: 15px; font-weight: 500;
+      padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.05);
+      cursor: pointer; text-decoration: none; display: block;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-actions { display: none; }
+      .hamburger-btn { display: flex; }
+      .preview-sidebar, .preview-onpage { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero-h1 { font-size: 44px !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="18" fill="#0ea66b"/>
+        <path d="M11 25V14.5l7-4.5 7 4.5V25l-7 3.5-7-3.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M18 10v15M11 14.5l7 4.5 7-4.5" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      mintlify
+    </a>
+
+    <div class="nav-links">
+      <div class="has-dropdown">
+        <span class="nav-link">
+          Resources
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="dropdown-panel">
+          <a href="#" class="dp-item">
+            <div class="dp-icon"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="#0ea66b" stroke-width="1.5"/><path d="M7 7h6M7 10h4" stroke="#0ea66b" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+            Documentation
+          </a>
+          <a href="#" class="dp-item">
+            <div class="dp-icon"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#0ea66b" stroke-width="1.5"/><path d="M10 7v3l2 2" stroke="#0ea66b" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+            Changelog
+          </a>
+          <a href="#" class="dp-item">
+            <div class="dp-icon"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M10 2l2 6h6l-5 3.5 2 6L10 14l-5 3.5 2-6L2 8h6z" stroke="#0ea66b" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+            Community
+          </a>
+          <a href="#" class="dp-item">
+            <div class="dp-icon"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M4 16V8l6-4 6 4v8l-6 3-6-3z" stroke="#0ea66b" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+            Templates
+          </a>
+        </div>
+      </div>
+      <a href="#" class="nav-link">Documentation</a>
+      <a href="#customers" class="nav-link">Customers</a>
+      <a href="#" class="nav-link">Blog</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn-ghost">Contact sales</button>
+      <button class="btn-solid" onclick="document.getElementById('hero-email').focus()">Start for free</button>
+    </div>
+
+    <button class="hamburger-btn" id="hbtn" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mmenu">
+    <a href="#" class="m-link">Resources</a>
+    <a href="#" class="m-link">Documentation</a>
+    <a href="#customers" class="m-link" onclick="toggleMenu()">Customers</a>
+    <a href="#" class="m-link">Blog</a>
+    <a href="#pricing" class="m-link" onclick="toggleMenu()">Pricing</a>
+    <div style="display:flex;gap:10px;margin-top:18px;">
+      <button class="btn-ghost" style="flex:1;">Contact sales</button>
+      <button class="btn-solid" style="flex:1;" onclick="document.getElementById('hero-email').focus();toggleMenu()">Start for free</button>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero-section" style="padding-top:62px;">
+  <div class="stars-layer"></div>
+  <div class="aurora-1"></div>
+  <div class="aurora-2"></div>
+  <div class="aurora-3"></div>
+
+  <!-- Tree left -->
+  <svg style="position:absolute;bottom:0;left:0;width:clamp(150px,17vw,290px);pointer-events:none;z-index:2;" viewBox="0 0 280 540" fill="none" preserveAspectRatio="xMinYMax meet">
+    <path d="M0 540 L0 170 C18 164 32 130 28 96 C48 106 63 80 52 54 C72 65 88 44 77 18 C93 30 108 14 98 0 C114 13 129 6 120 30 C139 20 149 37 136 57 C157 47 167 68 153 84 C174 73 181 98 164 109 C188 99 193 128 173 136 C197 130 200 162 178 167 C205 163 206 200 182 204 C212 200 210 242 184 245 C218 242 214 290 186 292 C224 290 218 342 186 344 C228 342 220 400 186 400 L148 424 L118 466 L78 510 L35 540 Z" fill="#0a151f" opacity="0.97"/>
+    <path d="M42 540 L46 410 C26 404 11 376 22 354" stroke="#1a3050" stroke-width="1" fill="none" opacity="0.35"/>
+  </svg>
+
+  <!-- Tree right -->
+  <svg style="position:absolute;bottom:0;right:0;width:clamp(90px,11vw,190px);pointer-events:none;z-index:2;" viewBox="0 0 200 390" fill="none" preserveAspectRatio="xMaxYMax meet">
+    <path d="M200 390 L200 210 C180 204 165 176 176 152 C155 163 140 142 153 118 C132 130 117 108 130 84 C108 96 94 68 108 46 C86 58 74 32 88 10 C70 22 60 4 75 32 C56 21 49 43 64 62 C43 51 38 74 55 87 C33 76 30 102 49 112 C25 103 24 133 46 138 C20 132 22 166 46 170 L82 192 L114 238 L148 296 L176 352 L200 390 Z" fill="#07101a" opacity="0.99"/>
+  </svg>
+
+  <!-- Content -->
+  <div style="position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 20px 0;width:100%;max-width:880px;margin:0 auto;">
+
+    <div class="announce-pill fu" onclick="window.location='#'">
+      <span class="badge-new">NEW</span>
+      <span>Workflows for self-updating knowledge management</span>
+      <span class="announce-arrow">
+        <svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M7 5l6 5-6 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </div>
+
+    <h1 class="fu d1 hero-h1" style="font-size:clamp(46px,7.5vw,82px);font-weight:900;line-height:1.08;letter-spacing:-.025em;color:#fff;margin-bottom:22px;">
+      The Intelligent<br>Knowledge Platform
+    </h1>
+
+    <p class="fu d2" style="font-size:clamp(16px,1.8vw,18.5px);color:#9dc0d8;max-width:490px;line-height:1.72;margin-bottom:36px;">
+      Helping teams create and maintain world-class<br>documentation built for both humans and AI
+    </p>
+
+    <div class="email-form fu d3">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" style="flex-shrink:0;opacity:.5">
+        <path d="M2 5.5l8 5.5 8-5.5M2 5.5h16v11H2V5.5z" stroke="#a0c4de" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      <input type="email" id="hero-email" placeholder="Email address" autocomplete="email"/>
+      <button class="btn-start" onclick="handleSignup()">Start now</button>
+    </div>
+
+    <p class="fu d4" style="font-size:13px;color:#3e6278;margin-top:14px;">No credit card required · Free plan available</p>
+  </div>
+
+  <!-- Preview card -->
+  <div class="fu d5" style="position:relative;z-index:5;width:100%;max-width:940px;margin:52px auto 0;padding:0 20px;">
+    <div class="preview-card">
+      <div class="preview-titlebar">
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <div class="wdot" style="background:#ff5f57;"></div>
+          <div class="wdot" style="background:#febc2e;"></div>
+          <div class="wdot" style="background:#28c840;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
+          <svg width="15" height="15" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="#0ea66b"/><path d="M11 25V14.5l7-4.5 7 4.5V25l-7 3.5-7-3.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M18 10v15M11 14.5l7 4.5 7-4.5" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span style="font-size:13px;font-weight:700;color:#fff;">mintlify</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:22px;margin-left:18px;flex:1;">
+          <div class="ptab active" onclick="switchTab(this)">Guides</div>
+          <div class="ptab" onclick="switchTab(this)">API Reference</div>
+          <div class="ptab" onclick="switchTab(this)">Changelog</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-left:auto;flex-shrink:0;">
+          <div class="preview-search">
+            <svg width="11" height="11" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="#7596b2" stroke-width="1.5"/><path d="M13 13l3.5 3.5" stroke="#7596b2" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Search or ask</span>
+            <span style="margin-left:6px;font-size:10px;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:4px;color:#5a7d96;">⌘K</span>
+          </div>
+          <div class="ask-ai">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z" fill="rgba(14,166,107,.28)" stroke="#0ea66b" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            Ask AI
+          </div>
+        </div>
+      </div>
+      <div class="preview-body" style="height:158px;overflow:hidden;">
+        <div class="preview-sidebar">
+          <div class="s-item" style="color:#4a6a82;font-size:12px;padding:5px 16px;margin-bottom:3px;">
+            <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#4a6a82" stroke-width="1.5"/><path d="M10 7v4l2 2" stroke="#4a6a82" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Ask Assistant
+          </div>
+          <div class="s-item active">
+            <div style="width:12px;height:12px;background:#0ea66b;border-radius:3px;flex-shrink:0;"></div>
+            Quickstart
+          </div>
+          <div class="s-item">
+            <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2" stroke="#4a6a82" stroke-width="1.5"/><path d="M7 10h6M7 7h4M7 13h3" stroke="#4a6a82" stroke-width="1.2" stroke-linecap="round"/></svg>
+            Global Settings
+          </div>
+          <div class="s-item">
+            <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M4 16V8l6-4 6 4v8l-6 3-6-3z" stroke="#4a6a82" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            Components
+          </div>
+        </div>
+        <div class="preview-main">
+          <div style="color:#0ea66b;font-size:12px;font-weight:600;letter-spacing:.05em;">Getting Started</div>
+          <div style="color:#fff;font-size:18px;font-weight:800;line-height:1.3;margin-top:4px;">Quickstart Guide</div>
+          <div style="color:#3e5e76;font-size:13px;line-height:1.65;margin-top:5px;">
+            Set up your documentation in minutes. Customize and deploy with full version control and Git sync.
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <span style="background:rgba(14,166,107,.12);border:1px solid rgba(14,166,107,.22);color:#0ea66b;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;">5 min read</span>
+            <span style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#7596b2;font-size:11px;font-weight:500;padding:3px 10px;border-radius:999px;">Updated today</span>
+          </div>
+        </div>
+        <div class="preview-onpage">
+          <div style="display:flex;align-items:center;gap:6px;color:#7596b2;font-size:11px;font-weight:600;letter-spacing:.03em;">
+            <svg width="11" height="11" viewBox="0 0 20 20" fill="none"><path d="M4 6h12M4 10h8M4 14h5" stroke="#7596b2" stroke-width="1.5" stroke-linecap="round"/></svg>
+            On this page
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start;margin-top:5px;">
+            <div style="width:2px;border-radius:2px;background:#0ea66b;flex-shrink:0;margin-top:2px;height:60px;"></div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="color:#0ea66b;font-size:12px;font-weight:600;cursor:pointer;">Introduction</div>
+              <div style="color:#4a6a82;font-size:12px;cursor:pointer;transition:color .15s;" onmouseenter="this.style.color='#c2dcee'" onmouseleave="this.style.color='#4a6a82'">Getting started</div>
+              <div style="color:#4a6a82;font-size:12px;cursor:pointer;transition:color .15s;" onmouseenter="this.style.color='#c2dcee'" onmouseleave="this.style.color='#4a6a82'">Configuration</div>
+              <div style="color:#4a6a82;font-size:12px;cursor:pointer;transition:color .15s;" onmouseenter="this.style.color='#c2dcee'" onmouseleave="this.style.color='#4a6a82'">Deployment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     TRUSTED BY
+══════════════════════════════════════ -->
+<section style="background:#060e1a;padding:64px 32px 52px;text-align:center;">
+  <p class="reveal" style="color:#3e5e76;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:32px;">
+    Trusted by leading engineering teams worldwide
+  </p>
+  <div class="reveal" style="display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,52px);flex-wrap:wrap;">
+    <span style="color:rgba(255,255,255,.3);font-size:15px;font-weight:700;letter-spacing:.03em;transition:color .2s;cursor:default;" onmouseenter="this.style.color='rgba(255,255,255,.65)'" onmouseleave="this.style.color='rgba(255,255,255,.3)'">Anthropic</span>
+    <span style="color:rgba(255,255,255,.3);font-size:15px;font-weight:700;letter-spacing:.03em;transition:color .2s;cursor:default;" onmouseenter="this.style.color='rgba(255,255,255,.65)'" onmouseleave="this.style.color='rgba(255,255,255,.3)'">Stripe</span>
+    <span style="color:rgba(255,255,255,.3);font-size:15px;font-weight:700;letter-spacing:.03em;transition:color .2s;cursor:default;" onmouseenter="this.style.color='rgba(255,255,255,.65)'" onmouseleave="this.style.color='rgba(255,255,255,.3)'">Resend</span>
+    <span style="color:rgba(255,255,255,.3);font-size:15px;font-weight:700;letter-spacing:.03em;transition:color .2s;cursor:default;" onmouseenter="this.style.color='rgba(255,255,255,.65)'" onmouseleave="this.style.color='rgba(255,255,255,.3)'">Vercel</span>
+    <span style="color:rgba(255,255,255,.3);font-size:15px;font-weight:700;letter-spacing:.03em;transition:color .2s;cursor:default;" onmouseenter="this.style.color='rgba(255,255,255,.65)'" onmouseleave="this.style.color='rgba(255,255,255,.3)'">Supabase</span>
+    <span style="color:rgba(255,255,255,.3);font-size:15px;font-weight:700;letter-spacing:.03em;transition:color .2s;cursor:default;" onmouseenter="this.style.color='rgba(255,255,255,.65)'" onmouseleave="this.style.color='rgba(255,255,255,.3)'">Turso</span>
+    <span style="color:rgba(255,255,255,.3);font-size:15px;font-weight:700;letter-spacing:.03em;transition:color .2s;cursor:default;" onmouseenter="this.style.color='rgba(255,255,255,.65)'" onmouseleave="this.style.color='rgba(255,255,255,.3)'">Neon</span>
+    <span style="color:rgba(255,255,255,.3);font-size:15px;font-weight:700;letter-spacing:.03em;transition:color .2s;cursor:default;" onmouseenter="this.style.color='rgba(255,255,255,.65)'" onmouseleave="this.style.color='rgba(255,255,255,.3)'">Loops</span>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FEATURES
+══════════════════════════════════════ -->
+<section style="background:#060e1a;padding:88px 32px;" id="features">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:62px;" class="reveal">
+      <div class="section-label">
+        <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z" fill="#0ea66b"/></svg>
+        Platform Features
+      </div>
+      <h2 style="font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.1;letter-spacing:-.022em;">
+        Everything your docs need
+      </h2>
+      <p style="color:#7596b2;font-size:17px;max-width:450px;margin:14px auto 0;line-height:1.72;">
+        A complete platform for creating, managing, and scaling documentation your users will love.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+      <div class="feature-card reveal">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5" stroke="#0ea66b" stroke-width="1.7"/><path d="M13 13l4 4" stroke="#0ea66b" stroke-width="1.7" stroke-linecap="round"/><path d="M6 8.5h5M8.5 6v5" stroke="#0ea66b" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:10px;">AI-Powered Search</h3>
+        <p style="color:#7596b2;font-size:14.5px;line-height:1.72;">Let your users find answers instantly with semantic search and AI-generated responses grounded in your docs.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.08s">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 16V8l6-4 6 4v8l-6 3-6-3z" stroke="#0ea66b" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 4v12" stroke="#0ea66b" stroke-width="1.3"/></svg>
+        </div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:10px;">MDX & Git Sync</h3>
+        <p style="color:#7596b2;font-size:14.5px;line-height:1.72;">Write in MDX with full component support. Sync directly from GitHub or GitLab with every push — no extra steps.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.16s">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:10px;">Self-Updating Workflows</h3>
+        <p style="color:#7596b2;font-size:14.5px;line-height:1.72;">Automate knowledge maintenance with AI workflows that detect outdated content and suggest fresh updates automatically.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.04s">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="2.5" stroke="#0ea66b" stroke-width="1.7"/><path d="M7 10h6M7 7h3M7 13h4" stroke="#0ea66b" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:10px;">API Reference Generator</h3>
+        <p style="color:#7596b2;font-size:14.5px;line-height:1.72;">Auto-generate beautiful, interactive API references from your OpenAPI spec with live request testing built right in.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.12s">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#0ea66b" stroke-width="1.7"/><path d="M7 10l2 2.5 4-5" stroke="#0ea66b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:10px;">Custom Branding</h3>
+        <p style="color:#7596b2;font-size:14.5px;line-height:1.72;">Match your brand perfectly with custom colors, fonts, logos, and host on your own custom domain in minutes.</p>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:.2s">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 15l4-5 3 3 4-6 3 4" stroke="#0ea66b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:10px;">Analytics & Insights</h3>
+        <p style="color:#7596b2;font-size:14.5px;line-height:1.72;">Understand how users interact with your docs. See search patterns, drop-off points, and most visited content.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════ -->
+<section style="background:#060e1a;padding:88px 32px;" id="customers">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:56px;" class="reveal">
+      <div class="section-label">
+        <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M10 2c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm0 12c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4z" fill="#0ea66b"/></svg>
+        Customers
+      </div>
+      <h2 style="font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.1;letter-spacing:-.022em;">
+        Loved by developers
+      </h2>
+      <p style="color:#7596b2;font-size:17px;max-width:420px;margin:14px auto 0;line-height:1.72;">
+        Thousands of teams rely on Mintlify to power their documentation.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+      <div class="testi-card reveal">
+        <div style="display:flex;gap:3px;margin-bottom:16px;">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+        </div>
+        <p style="color:#b8d4e6;font-size:15px;line-height:1.78;margin-bottom:22px;">"Mintlify transformed how we handle developer documentation. Setup took minutes and the AI search genuinely impresses our users every day."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="avatar" style="background:linear-gradient(135deg,#0ea66b,#0b6e47);color:#fff;">S</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">Sarah Chen</div>
+            <div style="color:#3e5e76;font-size:13px;margin-top:1px;">Head of Developer Relations, Stripe</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.1s">
+        <div style="display:flex;gap:3px;margin-bottom:16px;">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+        </div>
+        <p style="color:#b8d4e6;font-size:15px;line-height:1.78;margin-bottom:22px;">"We migrated our entire API reference and knowledge base in a weekend. The Git sync workflow is a game changer — our team ships faster now."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="avatar" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;">M</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">Marcus Williams</div>
+            <div style="color:#3e5e76;font-size:13px;margin-top:1px;">CTO, Resend</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.2s">
+        <div style="display:flex;gap:3px;margin-bottom:16px;">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="#0ea66b"><path d="M10 2l1.8 5.5H18l-4.9 3.5 1.8 5.5L10 13l-4.9 3.5 1.8-5.5L2 7.5h6.2z"/></svg>
+        </div>
+        <p style="color:#b8d4e6;font-size:15px;line-height:1.78;margin-bottom:22px;">"The quality of the default design is stunning. We barely customized anything and our users constantly compliment how polished our docs look."</p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="avatar" style="background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;">P</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;">Priya Patel</div>
+            <div style="color:#3e5e76;font-size:13px;margin-top:1px;">Engineering Lead, Supabase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PRICING
+══════════════════════════════════════ -->
+<section style="background:#060e1a;padding:88px 32px;" id="pricing">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:52px;" class="reveal">
+      <div class="section-label">
+        <svg width="12" height="12" viewBox="0 0 20 20" fill="none"><path d="M10 2C5.6 2 2 5.6 2 10s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm1 11H9V9h2v4zm0-6H9V5h2v2z" fill="#0ea66b"/></svg>
+        Pricing
+      </div>
+      <h2 style="font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.1;letter-spacing:-.022em;">
+        Simple, transparent pricing
+      </h2>
+      <p style="color:#7596b2;font-size:17px;max-width:380px;margin:14px auto 0;line-height:1.72;">
+        Start free, scale as you grow. No surprises.
+      </p>
+      <!-- Billing toggle -->
+      <div style="display:inline-flex;align-items:center;gap:0;margin-top:28px;background:#0c1828;border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px;">
+        <button id="btn-mo" onclick="setBilling('monthly')" style="background:#0ea66b;color:#fff;font-size:13px;font-weight:700;padding:7px 22px;border-radius:999px;border:none;cursor:pointer;font-family:'Figtree',sans-serif;transition:all .2s;">Monthly</button>
+        <button id="btn-yr" onclick="setBilling('annual')" style="background:transparent;color:#7596b2;font-size:13px;font-weight:600;padding:7px 22px;border-radius:999px;border:none;cursor:pointer;font-family:'Figtree',sans-serif;transition:all .2s;">Annual <span style="color:#0ea66b;font-size:11px;margin-left:2px;font-weight:700;">–20%</span></button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;align-items:start;">
+      <!-- Free -->
+      <div class="price-card reveal">
+        <div style="font-size:12px;font-weight:700;color:#7596b2;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;">Free</div>
+        <div style="display:flex;align-items:baseline;gap:4px;margin-bottom:10px;">
+          <span style="font-size:46px;font-weight:900;line-height:1;">$0</span>
+          <span style="color:#3e5e76;font-size:14px;">/month</span>
+        </div>
+        <p style="color:#3e5e76;font-size:14px;margin-bottom:24px;line-height:1.65;">Perfect for personal projects and open-source documentation.</p>
+        <button class="btn-ghost" style="width:100%;text-align:center;margin-bottom:28px;padding:11px 20px;" onclick="handleSignup()">Get started free</button>
+        <div style="display:flex;flex-direction:column;gap:13px;">
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Up to 5 docs pages</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Mintlify subdomain</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>GitHub sync</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Community support</div>
+        </div>
+      </div>
+
+      <!-- Pro -->
+      <div class="price-card featured reveal" style="transition-delay:.1s">
+        <div style="font-size:12px;font-weight:700;color:#0ea66b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;">Pro</div>
+        <div style="display:flex;align-items:baseline;gap:4px;margin-bottom:10px;">
+          <span class="pv" data-mo="$40" data-yr="$32" style="font-size:46px;font-weight:900;line-height:1;">$40</span>
+          <span style="color:#3e5e76;font-size:14px;"><span class="pp" data-mo="/month" data-yr="/mo, billed annually">/month</span></span>
+        </div>
+        <p style="color:#7596b2;font-size:14px;margin-bottom:24px;line-height:1.65;">For growing teams shipping world-class developer products.</p>
+        <button class="btn-solid" style="width:100%;text-align:center;margin-bottom:28px;padding:11px 20px;font-size:15px;" onclick="handleSignup()">Start for free</button>
+        <div style="display:flex;flex-direction:column;gap:13px;">
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Unlimited pages</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Custom domain</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>AI search & assistant</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Analytics dashboard</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>API reference generator</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Priority support</div>
+        </div>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="price-card reveal" style="transition-delay:.2s">
+        <div style="font-size:12px;font-weight:700;color:#7596b2;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;">Enterprise</div>
+        <div style="display:flex;align-items:baseline;gap:4px;margin-bottom:10px;">
+          <span style="font-size:40px;font-weight:900;line-height:1;">Custom</span>
+        </div>
+        <p style="color:#3e5e76;font-size:14px;margin-bottom:24px;line-height:1.65;">For large organizations with advanced security and compliance needs.</p>
+        <button class="btn-ghost" style="width:100%;text-align:center;margin-bottom:28px;padding:11px 20px;">Contact sales</button>
+        <div style="display:flex;flex-direction:column;gap:13px;">
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Everything in Pro</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>SSO / SAML</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Dedicated SLA & support</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Custom integrations</div>
+          <div class="check-row"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#0ea66b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Audit logs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     CTA
+══════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div style="position:relative;z-index:2;max-width:620px;margin:0 auto;" class="reveal">
+    <h2 style="font-size:clamp(30px,5vw,58px);font-weight:900;line-height:1.08;letter-spacing:-.025em;margin-bottom:20px;">
+      Start building better docs today
+    </h2>
+    <p style="color:#7596b2;font-size:17px;line-height:1.72;margin-bottom:36px;max-width:460px;margin-left:auto;margin-right:auto;">
+      Join thousands of teams who use Mintlify to create documentation their users actually love.
+    </p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <button class="btn-solid" style="font-size:16px;padding:13px 34px;" onclick="handleSignup()">Start for free</button>
+      <button class="btn-ghost" style="font-size:15px;padding:12px 28px;">Book a demo</button>
+    </div>
+    <p style="color:#2d4a60;font-size:13px;margin-top:16px;">No credit card required · Set up in minutes</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="footer">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div id="foot-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:#fff;margin-bottom:16px;">
+          <svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="#0ea66b"/><path d="M11 25V14.5l7-4.5 7 4.5V25l-7 3.5-7-3.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M18 10v15M11 14.5l7 4.5 7-4.5" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          mintlify
+        </div>
+        <p style="color:#3e5e76;font-size:14px;line-height:1.72;max-width:230px;">The intelligent knowledge platform for teams building world-class documentation.</p>
+        <div style="display:flex;gap:14px;margin-top:22px;">
+          <a href="#" style="color:#3e5e76;transition:color .15s;" onmouseenter="this.style.color='#c2dcee'" onmouseleave="this.style.color='#3e5e76'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+          <a href="#" style="color:#3e5e76;transition:color .15s;" onmouseenter="this.style.color='#c2dcee'" onmouseleave="this.style.color='#3e5e76'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" style="color:#3e5e76;transition:color .15s;" onmouseenter="this.style.color='#c2dcee'" onmouseleave="this.style.color='#3e5e76'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-head">Product</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="#features" class="foot-link">Features</a>
+          <a href="#pricing" class="foot-link">Pricing</a>
+          <a href="#" class="foot-link">Changelog</a>
+          <a href="#" class="foot-link">Roadmap</a>
+          <a href="#" class="foot-link">Status</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-head">Developers</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="#" class="foot-link">Documentation</a>
+          <a href="#" class="foot-link">API Reference</a>
+          <a href="#" class="foot-link">GitHub</a>
+          <a href="#" class="foot-link">Quickstart</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-head">Company</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="#" class="foot-link">About</a>
+          <a href="#customers" class="foot-link">Customers</a>
+          <a href="#" class="foot-link">Blog</a>
+          <a href="#" class="foot-link">Careers</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-head">Legal</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="#" class="foot-link">Privacy</a>
+          <a href="#" class="foot-link">Terms</a>
+          <a href="#" class="foot-link">Security</a>
+          <a href="#" class="foot-link">Cookies</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.07);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <p style="color:#2d4a60;font-size:13px;">© 2025 Mintlify, Inc. All rights reserved.</p>
+      <p style="color:#2d4a60;font-size:13px;">Built for developers, by developers.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" style="position:fixed;bottom:28px;right:28px;background:#0ea66b;color:#fff;font-size:14px;font-weight:600;font-family:'Figtree',sans-serif;padding:14px 22px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.4);transform:translateY(90px);opacity:0;transition:all .4s cubic-bezier(.34,1.5,.64,1);z-index:9999;pointer-events:none;display:flex;align-items:center;gap:10px;">
+  <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  You're on the list — check your inbox!
+</div>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    const m = document.getElementById('mmenu');
+    const b = document.getElementById('hbtn');
+    m.classList.toggle('open');
+    b.classList.toggle('open');
+  }
+
+  // Preview tabs
+  function switchTab(el) {
+    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Billing toggle
+  function setBilling(mode) {
+    const mo = document.getElementById('btn-mo');
+    const yr = document.getElementById('btn-yr');
+    if (mode === 'annual') {
+      mo.style.cssText = 'background:transparent;color:#7596b2;font-size:13px;font-weight:600;padding:7px 22px;border-radius:999px;border:none;cursor:pointer;font-family:Figtree,sans-serif;';
+      yr.style.cssText = 'background:#0ea66b;color:#fff;font-size:13px;font-weight:700;padding:7px 22px;border-radius:999px;border:none;cursor:pointer;font-family:Figtree,sans-serif;';
+    } else {
+      yr.style.cssText = 'background:transparent;color:#7596b2;font-size:13px;font-weight:600;padding:7px 22px;border-radius:999px;border:none;cursor:pointer;font-family:Figtree,sans-serif;';
+      mo.style.cssText = 'background:#0ea66b;color:#fff;font-size:13px;font-weight:700;padding:7px 22px;border-radius:999px;border:none;cursor:pointer;font-family:Figtree,sans-serif;';
+    }
+    document.querySelectorAll('.pv').forEach(el => { el.textContent = el.dataset[mode === 'annual' ? 'yr' : 'mo']; });
+    document.querySelectorAll('.pp').forEach(el => { el.textContent = el.dataset[mode === 'annual' ? 'yr' : 'mo']; });
+  }
+
+  // Signup
+  function handleSignup() {
+    const emailEl = document.getElementById('hero-email');
+    const form = document.querySelector('.email-form');
+    const val = emailEl.value.trim();
+    if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      emailEl.focus();
+      form.style.borderColor = 'rgba(248,113,113,.6)';
+      setTimeout(() => { form.style.borderColor = 'rgba(255,255,255,.18)'; }, 1800);
+      return;
+    }
+    const t = document.getElementById('toast');
+    t.style.transform = 'translateY(0)'; t.style.opacity = '1';
+    setTimeout(() => { t.style.transform = 'translateY(90px)'; t.style.opacity = '0'; }, 4000);
+  }
+
+  document.getElementById('hero-email').addEventListener('keydown', e => { if (e.key === 'Enter') handleSignup(); });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Navbar scroll tint
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.background = window.scrollY > 50 ? 'rgba(6,14,26,.9)' : 'rgba(6,14,26,.55)';
+  }, { passive: true });
+
+  // Footer grid responsive
+  function footerLayout() {
+    const g = document.getElementById('foot-grid');
+    if (!g) return;
+    g.style.gridTemplateColumns = window.innerWidth < 640 ? '1fr 1fr' : window.innerWidth < 900 ? 'repeat(3,1fr)' : '2fr 1fr 1fr 1fr 1fr';
+  }
+  footerLayout();
+  window.addEventListener('resize', footerLayout, { passive: true });
+</script>
+</body>
+</html>
